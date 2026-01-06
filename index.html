@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <meta name="description" content="Spark & Earn - ابدأ الربح الآن مع منصة موثوقة وآمنة" />
+    <title>Spark & Earn - ابدأ الربح الآن</title>
+    
+    <!-- Google Fonts - Cairo for Arabic Support -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            direction: rtl;
+            text-align: right;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #0b0e11;
+            color: #eaecef;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .container {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                padding-left: 2rem;
+                padding-right: 2rem;
+                max-width: 1280px;
+            }
+        }
+
+        .text-center { text-align: center; }
+        .py-20 { padding-top: 5rem; padding-bottom: 5rem; }
+        
+        #timer-container {
+            background: linear-gradient(90deg, #fcd535 0%, #f7931a 100%);
+            color: #0b0e11;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            display: inline-block;
+            font-weight: bold;
+            font-size: 2rem;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container text-center py-20">
+        <h1>مرحباً بك في Spark & Earn</h1>
+        <p>ينتهي العرض الخاص خلال:</p>
+        <div id="timer-container">
+            <span id="timer">00:00</span>
+        </div>
+    </div>
+
+    <script>
+        // الإعدادات: مدة العرض بالثواني (600 ثانية = 10 دقائق)
+        const DURATION_SECONDS = 600; 
+        const timerDisplay = document.querySelector('#timer');
+
+        function startPersistentTimer() {
+            let now = Date.now();
+            // جلب وقت النهاية المحفوظ في متصفح العميل
+            let sidraEndTime = localStorage.getItem('sidra_timer_target');
+
+            // إذا كان هذا أول دخول للمستخدم، ننشئ له وقت نهاية خاص به ونحفظه
+            if (!sidraEndTime) {
+                sidraEndTime = now + (DURATION_SECONDS * 1000);
+                localStorage.setItem('sidra_timer_target', sidraEndTime);
+            }
+
+            const updateTimer = () => {
+                const currentTime = Date.now();
+                const remaining = Math.floor((sidraEndTime - currentTime) / 1000);
+
+                if (remaining <= 0) {
+                    timerDisplay.textContent = 'انتهى العرض';
+                    return; // توقف عند الوصول للصفر
+                }
+
+                // حساب الدقائق والثواني
+                const minutes = Math.floor(remaining / 60);
+                const seconds = remaining % 60;
+
+                // تحديث الواجهة بتنسيق (00:00)
+                timerDisplay.textContent = 
+                    String(minutes).padStart(2, '0') + ':' + 
+                    String(seconds).padStart(2, '0');
+            };
+
+            // تحديث فوري ثم تشغيل العداد كل ثانية
+            updateTimer();
+            setInterval(updateTimer, 1000);
+        }
+
+        // تشغيل العداد بمجرد تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', startPersistentTimer);
+    </script>
+</body>
+</html>
